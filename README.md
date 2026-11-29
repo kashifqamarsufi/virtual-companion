@@ -1,4 +1,4 @@
-# Virtual Companion — AI-Powered NPC System
+# Virtual Companion — Voice-interactive NPC prototype
 
 > **Kashif Qamar** · [@kashifqamarsufi](https://github.com/kashifqamarsufi)  
 > BTech Computer Science & Engineering · IUST Kashmir  
@@ -6,22 +6,22 @@
 
 ---
 
-## What is this?
+## Overview
 
-**Virtual Companion** is a real-time voice-interactive NPC system that replaces scripted dialogue trees with genuine conversational AI. A player speaks — the character understands, feels, responds, and animates. No menus. No pre-selected options. Just a conversation.
-
-The system connects a Python AI backend to an Unreal Engine 5 environment via a FastAPI REST bridge. The NPC is a photorealistic MetaHuman character with lip sync and emotion-driven facial animation.
+Virtual Companion connects a Python speech-processing backend to an Unreal Engine 5 MetaHuman character through FastAPI. The current prototype transcribes spoken input, identifies intent using rules, selects a predefined response, and synthesizes speech with emotion-related animation signals.
 
 ```
-You speak → Whisper transcribes → NLP detects intent → Emotion scored
-→ Response generated → Coqui TTS speaks → MetaHuman animates
+Microphone → Whisper STT → Rule-based intent detection
+→ Response selection and emotion scoring → Coqui TTS → Unreal Engine
 ```
+
+The current implementation is not an open-domain LLM conversational agent. Its focus is integration of speech, NLP, audio synthesis and a 3D character interface.
 
 ---
 
 ## Current State
 
-The Python backend (`bot_backend/`) is functional. The Unreal Engine project (`Main.uproject`) with MetaHuman character is integrated. The HTTP bridge between both systems is working.
+The repository documents a Python backend (`bot_backend/`), Unreal Engine project (`Main.uproject`) and HTTP bridge. The linked demonstration illustrates the prototype; current end-to-end behavior and latency have not been independently verified.
 
 > This is an active BTech final-year project. Features are being added incrementally.
 
@@ -177,7 +177,7 @@ Stops capture, runs the full pipeline, returns the NPC's response.
 
 ---
 
-## How Emotion Intensity Works
+## Documented emotion intensity design
 
 Each detected emotion gets a scalar intensity score computed from:
 
@@ -195,7 +195,7 @@ Unreal Engine maps this value to animation blend weights — stronger emotion, s
 
 ---
 
-## Sample Interactions
+## Illustrative interactions
 
 | Input | Intent | Response | Emotion | Intensity |
 |---|---|---|---|---|
@@ -226,6 +226,10 @@ Unreal Engine maps this value to animation blend weights — stronger emotion, s
 
 ---
 
+## Evaluation plan
+
+Measure speech transcription word error rate on labeled audio, intent macro-F1 on held-out utterances, fallback rate for unseen intents, and median/p95 end-to-end response latency. Validate animation and audio synchronization separately in Unreal Engine. No measured results are claimed here.
+
 ## Academic Context
 
 Developed as the **Major Final Year Project** for the Bachelor of Technology in Computer Science and Engineering at the Islamic University of Science & Technology, Awantipora, Kashmir.
@@ -248,5 +252,6 @@ Developed as the **Major Final Year Project** for the Bachelor of Technology in 
 
 ---
 
-DEMO
-https://youtu.be/58Q1ojUgrp4?si=3saZcmo-pbIgT7rT
+## Demonstration
+
+[Watch the prototype demonstration](https://youtu.be/58Q1ojUgrp4?si=3saZcmo-pbIgT7rT)
