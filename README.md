@@ -126,8 +126,3 @@ When audio exists but the transcript is empty, the companion asks the player to 
 ## Academic credits
 
 **[Kashif Qamar](https://github.com/kashifqamarsufi)**  
-B.Tech in Computer Science and Engineering, Islamic University of Science & Technology, Awantipora, Kashmir  
-Major final-year project, 2025–2026
-
-**Supervisor** · Dr. Asif Ali Banka, Assistant Professor, Department of CSE  
-**Co-supervisor** · Dr. Insha Altaf, Assistant Professor, Department of CSE
